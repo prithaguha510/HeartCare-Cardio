@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Ayan Sharma | General & Family Physician</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0D1B2A;--ink2:#2E4057;--accent:#1B6CA8;--accent2:#E8F4FD;
+  --gold:#B8860B;--gold-light:#FFF9E6;
+  --surface:#FAFBFC;--border:#E4E9EF;--white:#fff;
+  --muted:#637B8C;--green:#1A6B3C;--green-bg:#EAF6EF;--red:#B03030;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--surface);color:var(--ink);line-height:1.7;overflow-x:hidden}
+
+/* ── SIDEBAR NAV ── */
+.sidenav{
+  position:fixed;top:0;left:0;bottom:0;width:240px;
+  background:var(--ink);display:flex;flex-direction:column;
+  padding:2rem 1.5rem;z-index:100;
+}
+.sidenav-logo{margin-bottom:2.5rem}
+.sidenav-logo .logo-ring{
+  width:52px;height:52px;border-radius:50%;
+  border:2px solid rgba(255,255,255,0.15);
+  background-image:url("https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=90");
+  background-size:cover;
+  background-position:top center;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;margin-bottom:0.8rem;
+}
+.sidenav-logo strong{display:block;font-size:0.92rem;font-weight:600;color:#fff;line-height:1.3}
+.sidenav-logo small{font-size:0.7rem;color:rgba(255,255,255,0.4)}
+.sidenav ul{list-style:none;flex:1}
+.sidenav ul li{margin-bottom:0.25rem}
+.sidenav ul li a{
+  display:flex;align-items:center;gap:0.7rem;
+  font-size:0.8rem;color:rgba(255,255,255,0.5);
+  text-decoration:none;padding:0.55rem 0.8rem;border-radius:6px;
+  transition:all 0.18s;
+}
+.sidenav ul li a:hover,.sidenav ul li a.active{background:rgba(255,255,255,0.08);color:#fff}
+.sidenav ul li a i{font-size:1rem}
+.sidenav-cta{margin-top:auto}
+.sidenav-cta a{
+  display:block;background:var(--accent);color:#fff;text-align:center;
+  padding:0.7rem;font-size:0.78rem;font-weight:600;text-decoration:none;
+  border-radius:6px;transition:opacity 0.2s;
+}
+.sidenav-cta a:hover{opacity:0.88}
+.sidenav-cta p{font-size:0.7rem;color:rgba(255,255,255,0.35);text-align:center;margin-top:0.5rem}
+
+/* ── MAIN WRAP ── */
+.main{margin-left:240px}
+
+/* ── HERO — SPLIT HORIZONTAL BANDS ── */
+.hero{background:var(--white);border-bottom:1px solid var(--border)}
+.hero-top{
+  background:var(--ink);padding:3.5rem 4rem;
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:3rem;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:#90C8F0;background:rgba(144,200,240,0.1);
+  border:1px solid rgba(144,200,240,0.2);padding:0.3rem 0.8rem;border-radius:20px;
+  margin-bottom:1.2rem;
+}
+.pulse{width:6px;height:6px;background:#4CAF50;border-radius:50%;animation:blink 1.8s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero-top h1{font-family:'Playfair Display',serif;font-size:2.8rem;color:#fff;font-weight:400;line-height:1.2;margin-bottom:0.8rem}
+.hero-top h1 em{font-style:italic;color:#90C8F0}
+.hero-top p{color:rgba(255,255,255,0.6);font-size:0.9rem;font-weight:300;max-width:380px}
+.hero-btns{display:flex;gap:0.8rem;margin-top:1.8rem;flex-wrap:wrap}
+.btn-primary{background:var(--white);color:var(--ink);padding:0.65rem 1.6rem;font-size:0.78rem;font-weight:600;text-decoration:none;border-radius:5px;font-family:'Inter',sans-serif}
+.btn-outline{border:1px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.8);padding:0.65rem 1.6rem;font-size:0.78rem;text-decoration:none;border-radius:5px}
+.hero-nums{display:flex;flex-direction:column;gap:1.5rem;text-align:right}
+.hero-nums .num strong{display:block;font-family:'Playfair Display',serif;font-size:2.2rem;color:#fff;font-weight:400;line-height:1}
+.hero-nums .num span{font-size:0.68rem;color:rgba(255,255,255,0.4);letter-spacing:0.1em;text-transform:uppercase}
+.hero-bottom{
+  padding:1.5rem 4rem;background:var(--gold-light);
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+}
+.hero-bottom p{font-size:0.8rem;color:#7A5C00}
+.hero-bottom strong{font-weight:600}
+.loc-tag{display:flex;align-items:center;gap:0.4rem;font-size:0.78rem;color:var(--muted)}
+.loc-tag i{font-size:0.9rem;color:var(--accent)}
+
+/* ── SECTIONS ── */
+section{padding:4rem 4rem}
+
+/* ── SERVICES — horizontal scroll strip ── */
+.services{background:var(--surface);border-bottom:1px solid var(--border)}
+.sec-label{font-size:0.66rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:0.6rem}
+.sec-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:400;color:var(--ink);margin-bottom:0.5rem}
+.sec-sub{font-size:0.88rem;color:var(--muted);font-weight:300;margin-bottom:2.5rem;max-width:440px}
+.svc-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.svc-item{
+  padding:1.8rem 1.5rem;border-right:1px solid var(--border);
+  transition:background 0.2s;cursor:default;
+}
+.svc-item:nth-child(3n){border-right:none}
+.svc-item:nth-child(n+4){border-top:1px solid var(--border)}
+.svc-item:hover{background:var(--accent2)}
+.svc-num{font-family:'Playfair Display',serif;font-size:2rem;color:var(--border);font-weight:400;line-height:1;margin-bottom:1rem}
+.svc-item h3{font-size:0.92rem;font-weight:600;color:var(--ink);margin-bottom:0.5rem}
+.svc-item p{font-size:0.79rem;color:var(--muted);line-height:1.7}
+
+/* ── ABOUT — asymmetric ── */
+.about{background:var(--white)}
+.about-wrap{display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:start}
+.about-left .portrait-frame{
+  width:100%;aspect-ratio:3/4;background:var(--ink2);border-radius:8px;overflow:hidden;
+  position:relative;
+}
+.about-left .portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:top;filter:grayscale(15%)}
+.quote-card{
+  background:var(--ink);color:#fff;border-radius:8px;
+  padding:1.2rem 1.4rem;margin-top:1rem;
+}
+.quote-card p{font-size:0.8rem;color:rgba(255,255,255,0.65);line-height:1.7;font-style:italic}
+.about-right .sec-title{margin-bottom:0.3rem}
+.about-right .sec-title em{font-style:italic;font-size:1.2rem;color:var(--muted)}
+.about-right .sec-sub{margin-bottom:2rem}
+.cred-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-top:1.5rem}
+.cred{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem 1.1rem;display:flex;align-items:flex-start;gap:0.8rem}
+.cred i{font-size:1.1rem;color:var(--accent);margin-top:2px;flex-shrink:0}
+.cred p{font-size:0.79rem;color:var(--ink2);line-height:1.5}
+
+/* ── TIMINGS — sidebar + form ── */
+.timings{background:var(--surface);border-top:1px solid var(--border)}
+.timings-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.day-rows{margin-top:1.5rem}
+.day-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0.85rem 0;border-bottom:1px solid var(--border);font-size:0.85rem;
+}
+.day-row:last-child{border-bottom:none}
+.day-row .day{font-weight:500;color:var(--ink)}
+.day-row .slots{display:flex;gap:1rem;align-items:center}
+.slot{font-size:0.78rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:0.2rem 0.6rem;border-radius:3px}
+.closed-tag{font-size:0.75rem;color:var(--red);font-weight:500}
+.addr-box{margin-top:2rem;padding:1rem 1.2rem;background:var(--white);border:1px solid var(--border);border-radius:8px}
+.addr-box p{font-size:0.8rem;color:var(--muted);margin-bottom:0.4rem;display:flex;align-items:center;gap:0.5rem}
+.addr-box p i{color:var(--accent);font-size:1rem}
+.book-panel{background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.book-panel-head{background:var(--ink);padding:1.5rem 1.8rem}
+.book-panel-head h3{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:400;color:#fff;margin-bottom:0.3rem}
+.book-panel-head p{font-size:0.78rem;color:rgba(255,255,255,0.5)}
+.book-panel-body{padding:1.5rem 1.8rem}
+.field-group{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-bottom:0.8rem}
+.field{display:flex;flex-direction:column;gap:0.3rem}
+.field label{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.field input,.field select,.field textarea{
+  padding:0.65rem 0.8rem;background:var(--surface);
+  border:1px solid var(--border);color:var(--ink);
+  font-family:'Inter',sans-serif;font-size:0.83rem;border-radius:5px;outline:none;
+  transition:border-color 0.2s;
+}
+.field input:focus,.field select:focus{border-color:var(--accent)}
+.field-full{grid-column:1/-1}
+.book-btn{
+  width:100%;padding:0.8rem;background:var(--ink);color:#fff;
+  border:none;cursor:pointer;font-family:'Inter',sans-serif;
+  font-size:0.82rem;font-weight:600;border-radius:5px;margin-top:0.5rem;
+  transition:background 0.2s;
+}
+.book-btn:hover{background:var(--ink2)}
+
+/* ── REVIEWS — masonry-ish left accent ── */
+.reviews{background:var(--white);border-top:1px solid var(--border)}
+.reviews-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem}
+.rating-badge{background:var(--gold-light);border:1px solid #E8D070;padding:0.6rem 1.2rem;border-radius:6px;text-align:center}
+.rating-badge strong{display:block;font-family:'Playfair Display',serif;font-size:1.8rem;color:#7A5C00}
+.rating-badge span{font-size:0.68rem;color:#9A7A20;text-transform:uppercase;letter-spacing:0.1em}
+.reviews-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.rev-card{border-left:3px solid var(--accent);padding:1.4rem 1.4rem 1.4rem 1.6rem;background:var(--surface);border-radius:0 8px 8px 0;border:1px solid var(--border);border-left:3px solid var(--accent)}
+.rev-stars{color:#D4A017;font-size:0.82rem;margin-bottom:0.8rem;letter-spacing:2px}
+.rev-card blockquote{font-size:0.84rem;color:var(--ink2);line-height:1.8;font-style:italic;margin-bottom:1rem}
+.rev-author{font-size:0.76rem;font-weight:600;color:var(--ink)}
+.rev-date{font-size:0.7rem;color:var(--muted)}
+
+/* ── FOOTER — horizontal strip ── */
+footer{background:var(--ink);padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+.foot-left strong{color:#fff;font-size:0.9rem;display:block;margin-bottom:0.2rem}
+.foot-left small{font-size:0.72rem;color:rgba(255,255,255,0.35)}
+.foot-links{display:flex;gap:2rem}
+.foot-links a{font-size:0.78rem;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s}
+.foot-links a:hover{color:#90C8F0}
+.foot-right{font-size:0.72rem;color:rgba(255,255,255,0.3)}
+
+@media(max-width:960px){
+  .sidenav{display:none}
+  .main{margin-left:0}
+  section{padding:3rem 1.5rem}
+  .hero-top{padding:2.5rem 1.5rem;grid-template-columns:1fr}
+  .hero-bottom{padding:1rem 1.5rem}
+  .hero-nums{flex-direction:row;text-align:left}
+  .about-wrap,.timings-wrap{grid-template-columns:1fr}
+  .svc-strip{grid-template-columns:1fr 1fr}
+  .reviews-cols{grid-template-columns:1fr}
+  footer{padding:2rem 1.5rem;flex-direction:column;align-items:flex-start}
+  .cred-grid{grid-template-columns:1fr}
+}
+/* ── MOBILE TOP BAR ── */
+.mobile-topbar{
+  display:none;position:sticky;top:0;z-index:200;
+  background:var(--ink);padding:0.8rem 1.2rem;
+  justify-content:space-between;align-items:center;
+  box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+.mobile-topbar .mob-logo strong{color:#fff;font-size:0.88rem;display:block;line-height:1.2}
+.mobile-topbar .mob-logo small{color:rgba(255,255,255,0.4);font-size:0.65rem}
+.mobile-topbar .mob-call{
+  background:var(--accent);color:#fff;text-decoration:none;
+  padding:0.45rem 0.9rem;border-radius:5px;font-size:0.75rem;font-weight:600;
+  display:flex;align-items:center;gap:0.4rem;
+}
+
+/* ── MOBILE BOTTOM NAV ── */
+.mobile-bottomnav{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;
+  background:var(--white);border-top:1px solid var(--border);
+  padding:0.4rem 0 0.6rem;
+  justify-content:space-around;align-items:center;
+  box-shadow:0 -2px 12px rgba(0,0,0,0.08);
+}
+.mob-nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  text-decoration:none;color:var(--muted);padding:0.3rem 0.6rem;
+  transition:color 0.18s;
+}
+.mob-nav-item i{font-size:1.25rem}
+.mob-nav-item span{font-size:0.62rem;font-weight:500}
+.mob-nav-item.active,.mob-nav-item:hover{color:var(--accent)}
+
+@media(max-width:960px){
+  .mobile-topbar{display:flex}
+  .mobile-bottomnav{display:flex}
+  .main{padding-bottom:60px} /* bottom nav  */
+}
+.mob-dp{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  flex-shrink:0;
+  border:2px solid rgba(255,255,255,0.15);
+
+  background-image:url("https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=90");
+  background-size:cover;
+  background-position:center top;
+}
+
+
+</style>
+</head>
+<body>
+
+<nav class="sidenav">
+  <div class="sidenav-logo">
+    <div class="logo-ring"></div>
+    <strong>Dr. Ayan Sharma</strong>
+    <small>MBBS, MD — General & Family</small>
+  </div>
+  <ul>
+    <li><a href="#home" class="active"><i class="ti ti-home"></i> Home</a></li>
+    <li><a href="#services"><i class="ti ti-stethoscope"></i> Services</a></li>
+    <li><a href="#about"><i class="ti ti-user-circle"></i> About</a></li>
+    <li><a href="#timings"><i class="ti ti-clock"></i> Timings</a></li>
+    <li><a href="#reviews"><i class="ti ti-star"></i> Reviews</a></li>
+  </ul>
+  <div class="sidenav-cta">
+    <a href="tel:+919800000000"><i class="ti ti-phone"></i> +91 98000 00000</a>
+    <p>Call to book a slot</p>
+  </div>
+</nav>
+
+
+<!-- Mobile Top Bar -->
+<div class="mobile-topbar">
+
+  <div style="display:flex;align-items:center;gap:10px;">
+
+    <div class="mob-dp"></div>
+
+    <div class="mob-logo">
+      <strong>Dr. Ayan Sharma</strong>
+      <small>MBBS, MD — General & Family</small>
+    </div>
+
+  </div>
+
+  <a href="tel:+919800000000" class="mob-call">
+    <i class="ti ti-phone"></i> Call Now
+  </a>
+
+</div>
+
+<!-- Mobile Bottom Nav -->
+<nav class="mobile-bottomnav" id="mobileNav">
+  <a href="#home" class="mob-nav-item active"><i class="ti ti-home"></i><span>Home</span></a>
+  <a href="#services" class="mob-nav-item"><i class="ti ti-stethoscope"></i><span>Services</span></a>
+  <a href="#about" class="mob-nav-item"><i class="ti ti-user-circle"></i><span>About</span></a>
+  <a href="#timings" class="mob-nav-item"><i class="ti ti-clock"></i><span>Timings</span></a>
+  <a href="#reviews" class="mob-nav-item"><i class="ti ti-star"></i><span>Reviews</span></a>
+</nav>
+
+<div class="main">
+
+  <section class="hero" id="home">
+    <div class="hero-top">
+      <div>
+        <div class="hero-badge"><div class="pulse"></div> Accepting New Patients</div>
+        <h1>Trusted Care,<br><em>Closer to Home</em></h1>
+        <p>Over 18 years of compassionate general and family medicine — for patients of every age, from newborns to seniors.</p>
+        <div class="hero-btns">
+          <a href="#timings" class="btn-primary">Book Appointment</a>
+          <a href="#services" class="btn-outline">View Services</a>
+        </div>
+      </div>
+      <div class="hero-nums">
+        <div class="num"><strong>18+</strong><span>Years Experience</span></div>
+        <div class="num"><strong>12,000+</strong><span>Patients Treated</span></div>
+        <div class="num"><strong>4.9 ★</strong><span>Google Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <span class="loc-tag"><i class="ti ti-map-pin"></i> 12A Sarat Bose Road, Ballygunge, Kolkata – 700 029</span>
+      <span style="color:var(--border)">|</span>
+      <p style="font-size:0.78rem;color:#7A5C00"><strong>Morning:</strong> 9 AM – 1 PM &nbsp;·&nbsp; <strong>Evening:</strong> 5 PM – 8 PM (Mon–Fri)</p>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="sec-label">What We Treat</div>
+    <h2 class="sec-title">Our Medical Services</h2>
+    <p class="sec-sub">Comprehensive care for your family — all under one roof.</p>
+    <div class="svc-strip">
+      <div class="svc-item"><div class="svc-num">01</div><h3>General Consultation</h3><p>Diagnosis and treatment for fever, infections, cough, allergies, and everyday ailments — same-day appointments available.</p></div>
+      <div class="svc-item"><div class="svc-num">02</div><h3>Family & Preventive Care</h3><p>Routine check-ups, vaccinations, health screenings and wellness plans for the entire family — children and adults alike.</p></div>
+      <div class="svc-item"><div class="svc-num">03</div><h3>Chronic Disease Management</h3><p>Ongoing care for diabetes, hypertension, thyroid disorders, asthma, and other long-term conditions.</p></div>
+      <div class="svc-item"><div class="svc-num">04</div><h3>Lab & Diagnostics</h3><p>On-site blood tests, urine analysis, ECG and basic diagnostics — results within 24 hours, most same-day.</p></div>
+      <div class="svc-item"><div class="svc-num">05</div><h3>Women's Health</h3><p>Antenatal check-ups, PCOS screening, menstrual health consultations and pre-conception counselling.</p></div>
+      <div class="svc-item"><div class="svc-num">06</div><h3>Paediatric Care</h3><p>Child health assessments, growth monitoring, vaccination schedules and sick-child consultations.</p></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-wrap">
+      <div class="about-left">
+        <div class="portrait-frame">
+          <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=700&q=80" alt="Dr. Ayan Sharma">
+        </div>
+        <div class="quote-card">
+          <p>"I believe in listening first. A patient is not just a diagnosis — they are a person with a story, a family, and a life worth protecting."</p>
+        </div>
+      </div>
+      <div class="about-right">
+        <div class="sec-label">Meet Your Doctor</div>
+        <h2 class="sec-title">Dr. Ayan Sharma<br><em>MBBS, MD (Internal Medicine)</em></h2>
+        <p class="sec-sub">Dr. Sharma completed her MBBS from AIIMS New Delhi and her MD from CMC Vellore. She has been practising in Kolkata since 2007, with a focus on preventive care and chronic disease management.</p>
+        <div class="cred-grid">
+          <div class="cred"><i class="ti ti-school"></i><p>MBBS — All India Institute of Medical Sciences, New Delhi</p></div>
+          <div class="cred"><i class="ti ti-award"></i><p>MD (Internal Medicine) — CMC, Vellore</p></div>
+          <div class="cred"><i class="ti ti-certificate"></i><p>Certified in Diabetes Management (IDF)</p></div>
+          <div class="cred"><i class="ti ti-building-hospital"></i><p>Member, Indian Medical Association (IMA)</p></div>
+          <div class="cred" style="grid-column:1/-1"><i class="ti ti-language"></i><p>Fluent in English, Bengali, and Hindi</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="timings" id="timings">
+    <div class="timings-wrap">
+      <div>
+        <div class="sec-label">Clinic Hours</div>
+        <h2 class="sec-title">When to Visit Us</h2>
+        <p class="sec-sub">Walk-ins welcome during morning hours. Prior appointment recommended for afternoon slots.</p>
+        <div class="day-rows">
+          <div class="day-row"><span class="day">Monday – Friday</span><div class="slots"><span class="slot">9:00 – 1:00 PM</span><span class="slot">5:00 – 8:00 PM</span></div></div>
+          <div class="day-row"><span class="day">Saturday</span><div class="slots"><span class="slot">9:00 – 1:00 PM</span><span class="closed-tag">Evening closed</span></div></div>
+          <div class="day-row"><span class="day">Sunday</span><div class="slots"><span class="slot">10:00 – 12:00 PM</span><span class="closed-tag">Eve closed</span></div></div>
+          <div class="day-row"><span class="day">Public Holidays</span><span class="closed-tag">Closed</span></div>
+        </div>
+        <div class="addr-box">
+          <p><i class="ti ti-map-pin"></i> 12A Sarat Bose Road, Ballygunge, Kolkata – 700 029</p>
+          <p><i class="ti ti-phone"></i> 033-2400-XXXX &nbsp;|&nbsp; +91 98000 00000</p>
+        </div>
+      </div>
+      <div class="book-panel">
+        <div class="book-panel-head">
+          <h3>Book an Appointment</h3>
+          <p>Fill in your details — we'll confirm your slot within 2 hours.</p>
+        </div>
+        <div class="book-panel-body">
+          <div class="field-group">
+            <div class="field"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+            <div class="field"><label>Phone</label><input type="tel" placeholder="+91"></div>
+            <div class="field"><label>Age</label><input type="number" placeholder="Years"></div>
+            <div class="field"><label>Service</label>
+              <select><option value="">Select...</option><option>General Consultation</option><option>Family / Preventive</option><option>Chronic Disease</option><option>Women's Health</option><option>Paediatric Care</option><option>Lab / Diagnostics</option></select>
+            </div>
+            <div class="field"><label>Preferred Date</label><input type="date"></div>
+            <div class="field field-full"><label>Symptoms (optional)</label><textarea rows="2" placeholder="Brief description..." style="resize:none"></textarea></div>
+          </div>
+          <button class="book-btn" onclick="this.textContent='Appointment Requested ✓';this.style.background='#1A6B3C';setTimeout(()=>{this.textContent='Book Appointment';this.style.background=''},4000)">Book Appointment</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="reviews-header">
+      <div>
+        <div class="sec-label">Patient Feedback</div>
+        <h2 class="sec-title">What Our Patients Say</h2>
+      </div>
+      <div class="rating-badge"><strong>4.9 ★</strong><span>Google Rating</span></div>
+    </div>
+    <div class="reviews-cols">
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><blockquote>"Dr. Sharma is the kind of doctor everyone deserves. She actually listens, explains everything clearly, and never makes you feel rushed. My whole family comes here."</blockquote><p class="rev-author">Srabani Dey</p><p class="rev-date">Google Review · March 2025</p></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><blockquote>"Been visiting for 6 years. The clinic is clean, staff is helpful, and Dr. Sharma's diagnosis is always spot-on. She caught my thyroid issue that two other doctors missed."</blockquote><p class="rev-author">Rahul Bhattacharya</p><p class="rev-date">Google Review · January 2025</p></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><blockquote>"Excellent doctor. Very thorough, very calm, and genuinely caring. My children feel comfortable with her which is rare. Appointment process is easy and on time."</blockquote><p class="rev-author">Priya Agarwal</p><p class="rev-date">Google Review · April 2025</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-left">
+      <strong>Dr. Ayan Sharma Clinic</strong>
+      <small>Serving families in Kolkata with honest, compassionate medicine since 2007. &nbsp;·&nbsp; Reg. No. MCI-XXXXXX</small>
+    </div>
+    <div class="foot-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#timings">Timings</a>
+      <a href="#reviews">Reviews</a>
+    </div>
+    <div class="foot-right">© 2025 Dr. Ayan Sharma Clinic</div>
+  </footer>
+
+</div>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting){en.target.style.opacity='1';en.target.style.transform='translateY(0)'}}),{threshold:0.08});
+document.querySelectorAll('.svc-item,.rev-card,.cred').forEach(el=>{el.style.cssText='opacity:0;transform:translateY(16px);transition:opacity 0.5s ease,transform 0.5s ease';obs.observe(el)});
+document.querySelectorAll('.sidenav a').forEach(a=>{a.addEventListener('click',function(){document.querySelectorAll('.sidenav a').forEach(x=>x.classList.remove('active'));this.classList.add('active')})});
+
+document.querySelectorAll('.mob-nav-item').forEach(a=>{
+  a.addEventListener('click',function(){
+    document.querySelectorAll('.mob-nav-item').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
